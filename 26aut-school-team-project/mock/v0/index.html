@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<!-- data-theme は ## デザイン で決めたテーマ（cupcake） -->
+<html lang="ja" data-theme="cupcake">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>よせがきポスト モック v0</title>
+
+  <!-- Google Fonts: Noto Sans JP（日本語）/ Inter（英数字）/ Klee One（メッセージ本文の手書き風） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS（CDN 版、ビルド不要）。typography プラグイン付き -->
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+  <!-- DaisyUI -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- 製品の見た目（実装時に public/css/style.css へ） -->
+  <link rel="stylesheet" href="style.css">
+  <!-- レビュー用の印と印刷設定（移植しない） -->
+  <link rel="stylesheet" href="mock.css">
+</head>
+<body class="bg-base-200">
+
+  <!-- ===== 目次（mock-only・印刷しない） ===== -->
+  <nav class="mock-only mock-toc max-w-5xl mx-auto mt-8 p-6 bg-base-100 rounded-box border border-base-300">
+    <p class="text-sm text-base-content/60">よせがきポスト モック v0（見た目だけ。ボタンを押しても何も起きません）</p>
+    <h1 class="text-2xl font-bold mt-1 mb-4">画面の一覧</h1>
+    <ul class="space-y-2">
+      <li><a class="link link-primary" href="#S01">S01 寄せ書き（ふきだし表示）</a> <span class="text-sm text-base-content/60">… 模造紙1枚目「寄せ書き」</span></li>
+      <li><a class="link link-primary" href="#S02">S02 寄せ書き（封筒表示）</a> <span class="text-sm text-base-content/60">… 模造紙2枚目「寄せ書き表示－β」</span></li>
+      <li><a class="link link-primary" href="#S03">S03 封筒をひらいたところ</a> <span class="text-sm text-base-content/60">… 同じく2枚目の「タップされたら大きくでてくる」</span></li>
+      <li><a class="link link-primary" href="#summary">確認してほしいこと（v0）</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===================================================== -->
+  <!-- S01 寄せ書き（ふきだし表示）                              -->
+  <!-- ===================================================== -->
+  <section id="S01" data-view="board_bubbles" class="mock-screen bg-base-100">
+    <div class="mock-only mock-label">よせがきポスト モック v0 / S01 寄せ書き（ふきだし表示）</div>
+
+    <div class="paper-bg">
+      <header class="max-w-6xl mx-auto px-6 pt-10 pb-4 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-sm font-medium text-primary tracking-widest">吹奏楽部 2年・1年 一同より</p>
+          <h1 class="text-4xl md:text-5xl font-black tracking-tight mt-1">
+            ゆい先輩、卒業おめでとう！
+          </h1>
+          <svg class="mt-2 w-72 h-3 text-primary" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 6 Q 12 0 25 6 T 50 6 T 75 6 T 100 6 T 125 6 T 150 6 T 175 6 T 200 6 T 225 6 T 250 6 T 275 6 T 300 6" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="badge badge-ghost gap-1"><i class="ph ph-chat-circle-text"></i> 10人のメッセージ</span>
+          <a href="#S02" class="btn btn-sm btn-outline btn-primary gap-1"><i class="ph ph-envelope-simple"></i> 封筒で見る</a>
+        </div>
+      </header>
+
+      <!-- メッセージ（大きさは文の長さで変わる） -->
+      <div class="max-w-6xl mx-auto px-6 pb-12 flex flex-wrap justify-center items-start gap-8">
+
+        <article class="blob blob-a ink-rose tilt-l w-80 min-h-80 p-10">
+          <p class="hand text-lg leading-relaxed">ゆい先輩、3年間ほんとうにありがとうございました！初めての合奏で緊張してたとき「大丈夫、音出てるよ」って言ってくれたの、ずっと覚えてます。大学でもトランペット続けてくださいね！</p>
+          <p class="text-right text-sm"><span class="badge badge-outline">はるか</span> より</p>
+        </article>
+
+        <article class="blob blob-b ink-sky tilt-r w-52 min-h-60 p-8">
+          <p class="hand leading-relaxed">卒業おめでとうございます！朝練の鍵当番、いつもありがとうございました。</p>
+          <p class="text-right text-sm"><span class="badge badge-outline">そうた</span> より</p>
+        </article>
+
+        <article class="blob blob-c ink-mint drop w-64 min-h-64 p-9">
+          <p class="hand leading-relaxed">定期演奏会の先輩のソロ、いちばん感動しました。私もあんなふうに吹けるようになりたいです。</p>
+          <p class="text-right text-sm"><span class="badge badge-outline">みお</span> より</p>
+        </article>
+
+        <article class="blob blob-d ink-honey tilt-l w-60 min-h-60 p-9">
+          <p class="hand leading-relaxed">卒業おめでとう。部長として最後まで部をまとめてくれて、ありがとう。</p>
+          <p class="text-right text-sm"><span class="badge badge-outline">顧問 田中</span> より</p>
+        </article>
+
+        <article class="blob blob-a ink-sky drop w-56 min-h-56 p-8">
+          <p class="hand leading-relaxed">合宿のカレー事件、一生忘れません笑 ありがとうございました！</p>
+          <p class="text-right text-sm"><span class="badge badge-outline">りく</span> より</p>
+        </article>
+
+        <article class="blob blob-c ink-rose tilt-r w-48 min-h-48 p-7">
+          <p class="hand leading-relaxed">先輩がいたから吹部に入りました。遊びに来てください！</p>
+          <p class="text-right text-sm"><span class="badge badge-outline">あかり</span> より</p>
+        </article>
+
+        <article class="blob blob-b ink-mint w-80 min-h-80 p-10">
+          <p class="hand text-lg leading-relaxed">いつも笑顔で、パート練習が毎回楽しみでした。落ち込んだときにくれたのど飴、まだ取ってあります。新しい場所でも先輩らしくがんばってください。ずっと応援してます！</p>
+          <p class="text-right text-sm"><span class="badge badge-outline">ななみ</span> より</p>
+        </article>
+
+        <article class="blob blob-d ink-honey drop w-44 min-h-44 p-7">
+          <p class="hand leading-relaxed">おめでとうございます！</p>
+          <p class="text-right text-sm"><span class="badge badge-outline">けんと</span> より</p>
+        </article>
+
+        <article class="blob blob-a ink-rose tilt-l w-64 min-h-64 p-9">
+          <p class="hand leading-relaxed">コンクールの金賞、先輩と一緒に取れて本当にうれしかったです。あの日の音、忘れません。</p>
+          <p class="text-right text-sm"><span class="badge badge-outline">こはる</span> より</p>
+        </article>
+
+        <article class="blob blob-c ink-sky tilt-r w-52 min-h-52 p-8">
+          <p class="hand leading-relaxed">春からも元気で！また一緒に演奏しましょう。</p>
+          <p class="text-right text-sm"><span class="badge badge-outline">ゆうき</span> より</p>
+        </article>
+      </div>
+
+      <!-- アプリへの案内（S01・S02 共通） -->
+      <footer class="border-t-2 border-dashed border-base-300 bg-base-100">
+        <div class="max-w-6xl mx-auto px-6 py-6 flex flex-wrap items-center justify-end gap-6">
+          <div class="text-right">
+            <p class="font-bold text-lg">次はあなたが贈る番です！</p>
+            <p class="text-sm text-base-content/70">iPhone アプリで寄せ書きを作れます。思い出をいつでも見返しましょう！</p>
+          </div>
+          <a href="#S01" class="flex items-center gap-2 text-primary font-medium">アプリはこちらから <i class="ph ph-arrow-right"></i></a>
+          <div class="w-24 h-24 border-2 border-base-content rounded-lg grid place-items-center text-base-content/60">
+            <i class="ph ph-qr-code text-5xl"></i>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- S02 寄せ書き（封筒表示）                                 -->
+  <!-- ===================================================== -->
+  <section id="S02" data-view="board_letters" class="mock-screen bg-base-100">
+    <div class="mock-only mock-label">よせがきポスト モック v0 / S02 寄せ書き（封筒表示）</div>
+
+    <div class="paper-bg">
+      <header class="max-w-6xl mx-auto px-6 pt-10 pb-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-sm font-medium text-primary tracking-widest">吹奏楽部 2年・1年 一同より</p>
+          <h1 class="text-4xl md:text-5xl font-black tracking-tight mt-1">ゆい先輩、卒業おめでとう！</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="badge badge-ghost gap-1"><i class="ph ph-envelope-simple"></i> 10通の手紙</span>
+          <a href="#S01" class="btn btn-sm btn-outline btn-primary gap-1"><i class="ph ph-chat-circle-text"></i> ふきだしで見る</a>
+        </div>
+      </header>
+
+      <div class="max-w-6xl mx-auto px-6 pb-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        <!-- 左の列 -->
+        <div class="space-y-8">
+          <a href="#S03" class="envelope block">
+            <svg class="flap" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 150,105 300,0" fill="none" stroke="#3b3340" stroke-width="2"/></svg>
+            <span class="seal"><i class="ph-fill ph-music-notes"></i></span>
+            <span class="from hand text-sm">はるか より</span>
+          </a>
+          <a href="#S03" class="envelope block">
+            <svg class="flap" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 150,105 300,0" fill="none" stroke="#3b3340" stroke-width="2"/></svg>
+            <span class="seal"><i class="ph-fill ph-heart"></i></span>
+            <span class="from hand text-sm">そうた より</span>
+          </a>
+          <a href="#S03" class="envelope block">
+            <svg class="flap" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 150,105 300,0" fill="none" stroke="#3b3340" stroke-width="2"/></svg>
+            <span class="seal"><i class="ph-fill ph-flower"></i></span>
+            <span class="from hand text-sm">みお より</span>
+          </a>
+        </div>
+
+        <!-- 真ん中の列（手紙がひらく場所） -->
+        <div class="space-y-8">
+          <a href="#S03" class="envelope block">
+            <svg class="flap" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 150,105 300,0" fill="none" stroke="#3b3340" stroke-width="2"/></svg>
+            <span class="seal"><i class="ph-fill ph-star"></i></span>
+            <span class="from hand text-sm">顧問 田中 より</span>
+          </a>
+          <div class="rounded-box border-2 border-dashed border-primary/40 p-8 text-center text-base-content/60">
+            <i class="ph ph-hand-tap text-4xl text-primary"></i>
+            <p class="mt-2">封筒をタップすると<br>手紙がひらくよ</p>
+          </div>
+          <a href="#S03" class="envelope block">
+            <svg class="flap" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 150,105 300,0" fill="none" stroke="#3b3340" stroke-width="2"/></svg>
+            <span class="seal"><i class="ph-fill ph-heart"></i></span>
+            <span class="from hand text-sm">りく より</span>
+          </a>
+        </div>
+
+        <!-- 右の列 -->
+        <div class="space-y-8 md:pt-24">
+          <a href="#S03" class="envelope block">
+            <svg class="flap" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 150,105 300,0" fill="none" stroke="#3b3340" stroke-width="2"/></svg>
+            <span class="seal"><i class="ph-fill ph-music-notes"></i></span>
+            <span class="from hand text-sm">from あかり</span>
+          </a>
+          <a href="#S03" class="envelope block">
+            <svg class="flap" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 150,105 300,0" fill="none" stroke="#3b3340" stroke-width="2"/></svg>
+            <span class="seal"><i class="ph-fill ph-flower"></i></span>
+            <span class="from hand text-sm">from ななみ</span>
+          </a>
+          <a href="#S03" class="envelope block">
+            <svg class="flap" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 150,105 300,0" fill="none" stroke="#3b3340" stroke-width="2"/></svg>
+            <span class="seal"><i class="ph-fill ph-star"></i></span>
+            <span class="from hand text-sm">from けんと</span>
+          </a>
+        </div>
+      </div>
+
+      <footer class="border-t-2 border-dashed border-base-300 bg-base-100">
+        <div class="max-w-6xl mx-auto px-6 py-6 flex flex-wrap items-center justify-end gap-6">
+          <div class="text-right">
+            <p class="font-bold text-lg">次はあなたが贈る番です！</p>
+            <p class="text-sm text-base-content/70">iPhone アプリで寄せ書きを作れます。思い出をいつでも見返しましょう！</p>
+          </div>
+          <a href="#S02" class="flex items-center gap-2 text-primary font-medium">アプリはこちらから <i class="ph ph-arrow-right"></i></a>
+          <div class="w-24 h-24 border-2 border-base-content rounded-lg grid place-items-center text-base-content/60">
+            <i class="ph ph-qr-code text-5xl"></i>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- S03 封筒をひらいたところ（S02 の上に手紙が大きく出る）       -->
+  <!-- ===================================================== -->
+  <section id="S03" data-view="board_letters" class="mock-screen bg-base-100">
+    <div class="mock-only mock-label">よせがきポスト モック v0 / S03 封筒をひらいたところ</div>
+
+    <div class="paper-bg relative">
+      <!-- うしろの封筒一覧（うすく見せる） -->
+      <div class="opacity-30 pointer-events-none select-none" aria-hidden="true">
+        <div class="max-w-6xl mx-auto px-6 pt-10 pb-6">
+          <h1 class="text-4xl md:text-5xl font-black tracking-tight">ゆい先輩、卒業おめでとう！</h1>
+        </div>
+        <div class="max-w-6xl mx-auto px-6 pb-16 grid grid-cols-3 gap-8">
+          <div class="envelope"></div><div class="envelope"></div><div class="envelope"></div>
+          <div class="envelope"></div><div class="envelope"></div><div class="envelope"></div>
+        </div>
+      </div>
+
+      <!-- ひらいた手紙 -->
+      <div class="absolute inset-0 grid place-items-center p-6">
+        <article class="letter w-full max-w-xl p-10 pt-8">
+          <div class="flex justify-between items-center mb-4">
+            <span class="badge badge-primary gap-1"><i class="ph-fill ph-music-notes"></i> はるか より</span>
+            <a href="#S02" class="btn btn-sm btn-circle btn-ghost" aria-label="手紙をとじる"><i class="ph ph-x text-lg"></i></a>
+          </div>
+          <p class="hand text-2xl leading-[2.2rem]">ゆい先輩へ</p>
+          <p class="hand text-xl leading-[2.2rem] mt-[2.2rem]">
+            3年間ほんとうにありがとうございました！<br>
+            初めての合奏で緊張してたとき「大丈夫、音出てるよ」って言ってくれたの、ずっと覚えてます。<br>
+            大学でもトランペット続けてくださいね！<br>
+            卒業おめでとうございます！
+          </p>
+          <div class="flex justify-between items-center mt-8">
+            <a href="#S03" class="btn btn-sm btn-ghost gap-1"><i class="ph ph-caret-left"></i> 前の手紙</a>
+            <span class="text-sm text-base-content/60">1 / 10</span>
+            <a href="#S03" class="btn btn-sm btn-ghost gap-1">次の手紙 <i class="ph ph-caret-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 確認してほしいこと（mock-only・印刷する） ===== -->
+  <section id="summary" class="mock-only mock-summary max-w-5xl mx-auto my-10 p-8 bg-base-100 rounded-box border-2 border-base-300">
+    <p class="text-sm text-base-content/60">よせがきポスト モック v0</p>
+    <h2 class="text-2xl font-bold mb-4">確認してほしいこと（v0）</h2>
+    <ul class="list-disc pl-6 space-y-1">
+      <li>サービス名「よせがきポスト」 [仮置き]</li>
+      <li>S01 と S02 の関係（同じ寄せ書きの2つの見せ方にした） [推測]</li>
+      <li>S01・S02 の題名とメッセージの例（卒業する部活の先輩へ） [仮置き]</li>
+      <li>S01 ふきだしの色4色・大きさは文の長さで変わる [仮置き]</li>
+      <li>S02 封筒のシール（音符・ハート・花・星） [仮置き]</li>
+      <li>S02 封筒の「〜より」と「from 〜」の混在 [推測]</li>
+      <li>S03 手紙の「前の手紙 / 次の手紙」 [決めた]</li>
+      <li>S01 にも下の「次はあなたが贈る番です！」を付けた [決めた]</li>
+      <li>右下の四角を QR コードと読んだ [推測]</li>
+      <li>寄せ書きのデータは iPhone アプリから届く前提（受け取り方はメンターと相談） [決めた]</li>
+      <li>寄せ書き1つごとに専用のページ（URL）がある [決めた]</li>
+      <li>トップページ（寄せ書きの一覧）は作っていない [決めた]</li>
+    </ul>
+  </section>
+
+</body>
+</html>

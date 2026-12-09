@@ -1,0 +1,89 @@
+<div class="paper-bg rounded-box -mx-4 -my-8">
+
+  <!-- 上の見出しと、ふきだし／封筒の切り替え -->
+  <header class="max-w-6xl mx-auto px-6 pt-10 pb-6 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="text-sm font-medium text-primary tracking-widest"><%= h(@card.group.name) %></p>
+      <h1 class="text-4xl md:text-5xl font-black tracking-tight mt-1"><%= h(@card.title) %></h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="badge badge-ghost gap-1"><i class="ph ph-chat-circle-text"></i> <%= @messages.size %>人のメッセージ</span>
+      <% if @view == 'letters' %>
+        <a href="/cards/<%= @card.id %>" class="btn btn-sm btn-outline btn-primary gap-1"><i class="ph ph-chat-circle-text"></i> ふきだしで見る</a>
+      <% else %>
+        <a href="/cards/<%= @card.id %>?view=letters" class="btn btn-sm btn-outline btn-primary gap-1"><i class="ph ph-envelope-simple"></i> 封筒で見る</a>
+      <% end %>
+    </div>
+  </header>
+
+  <% if @view == 'letters' %>
+
+    <!-- 封筒の表示（S02）：封筒をタップすると、その手紙が大きく出る（S03） -->
+    <div class="max-w-6xl mx-auto px-6 pb-12 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+      <% @messages.each_with_index do |m, i| %>
+        <% seal = %w[ph-music-notes ph-heart ph-flower ph-star][i % 4] %>
+        <a href="/cards/<%= @card.id %>?view=letters&letter=<%= i + 1 %>" class="envelope block">
+          <svg class="flap" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 150,105 300,0" fill="none" stroke="#3b3340" stroke-width="2"/></svg>
+          <span class="seal"><i class="ph-fill <%= seal %>"></i></span>
+          <span class="from hand text-sm"><%= h(m.author_name) %> より</span>
+        </a>
+      <% end %>
+    </div>
+
+    <% if @letter_no %>
+      <% letter = @messages[@letter_no - 1] %>
+      <!-- ひらいた手紙（S03）。前後の手紙へ移動できる -->
+      <div class="fixed inset-0 z-10 bg-base-100/80 grid place-items-center p-6 overflow-y-auto">
+        <article class="letter w-full max-w-xl p-10 pt-8">
+          <div class="flex justify-between items-center mb-4">
+            <span class="badge badge-primary gap-1"><i class="ph-fill ph-envelope-simple"></i> <%= h(letter.author_name) %> より</span>
+            <a href="/cards/<%= @card.id %>?view=letters" class="btn btn-sm btn-circle btn-ghost" aria-label="手紙をとじる"><i class="ph ph-x text-lg"></i></a>
+          </div>
+          <% if letter.kind == 'voice' && letter.audio_url.present? %>
+            <audio controls src="<%= h(letter.audio_url) %>" class="w-full"></audio>
+          <% else %>
+            <p class="hand text-xl leading-[2.2rem]"><%= h(letter.body) %></p>
+          <% end %>
+          <div class="flex justify-between items-center mt-8">
+            <% if @letter_no > 1 %>
+              <a href="/cards/<%= @card.id %>?view=letters&letter=<%= @letter_no - 1 %>" class="btn btn-sm btn-ghost gap-1"><i class="ph ph-caret-left"></i> 前の手紙</a>
+            <% else %>
+              <span></span>
+            <% end %>
+            <span class="text-sm text-base-content/60"><%= @letter_no %> / <%= @messages.size %></span>
+            <% if @letter_no < @messages.size %>
+              <a href="/cards/<%= @card.id %>?view=letters&letter=<%= @letter_no + 1 %>" class="btn btn-sm btn-ghost gap-1">次の手紙 <i class="ph ph-caret-right"></i></a>
+            <% else %>
+              <span></span>
+            <% end %>
+          </div>
+        </article>
+      </div>
+    <% end %>
+
+  <% else %>
+
+    <!-- ふきだしの表示（S01）：書いた人ごとに色と形が変わる紙 -->
+    <div class="max-w-6xl mx-auto px-6 pb-12 flex flex-wrap justify-center items-start gap-8">
+      <% @messages.each_with_index do |m, i| %>
+        <% body_len = m.body.to_s.length %>
+        <% size = body_len > 60 ? 'w-80 min-h-80' : (body_len > 25 ? 'w-64 min-h-64' : 'w-52 min-h-52') %>
+        <% blob = %w[blob-a blob-b blob-c blob-d][i % 4] %>
+        <% ink = %w[ink-rose ink-sky ink-mint ink-honey][i % 4] %>
+        <% tilt = %w[tilt-l tilt-r][i % 2] %>
+        <article class="blob <%= blob %> <%= ink %> <%= tilt %> <%= size %> p-9">
+          <% if m.kind == 'voice' && m.audio_url.present? %>
+            <audio controls src="<%= h(m.audio_url) %>" class="w-full"></audio>
+          <% else %>
+            <p class="hand leading-relaxed"><%= h(m.body) %></p>
+          <% end %>
+          <p class="text-right text-sm"><span class="badge badge-outline"><%= h(m.author_name) %></span> より</p>
+        </article>
+      <% end %>
+    </div>
+
+  <% end %>
+
+  <!-- アプリへの案内（デモ URL） -->
+  <%= erb :_app_guide, layout: false %>
+</div>

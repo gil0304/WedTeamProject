@@ -1,0 +1,104 @@
+/* ============================================
+   製品の見た目用（実装のときに public/css/style.css へ移す）
+   Tailwind / DaisyUI だけでは描きにくい「切り抜いた紙」と「封筒」の形だけをここに書く。
+   ============================================ */
+
+body {
+  font-family: 'Noto Sans JP', 'Inter', system-ui, sans-serif;
+}
+
+/* cupcake の primary（水色）を、封のシールのローズピンク #E0607E に差し替える */
+[data-theme="cupcake"] {
+  --p: 65% 0.165 5;
+  --pc: 100% 0 0;
+}
+
+/* メッセージ本文は手書きっぽい書体にして、寄せ書きの「手で書いた」温かさを出す */
+.hand {
+  font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+}
+
+/* 背景は色紙（しきし）の金の縁取りのかわりに、うすい方眼で「紙の上」に見せる */
+.paper-bg {
+  background-color: #fdf8fb;
+  background-image:
+    linear-gradient(rgba(224, 96, 126, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(224, 96, 126, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ---------- S01: 切り抜いた紙のようなメッセージ ---------- */
+.blob {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 2px solid currentColor;
+  box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.06);
+}
+/* 形が全部同じだと機械っぽいので、角の丸め方を4種類用意してばらつかせる */
+.blob-a { border-radius: 58% 42% 55% 45% / 52% 58% 42% 48%; }
+.blob-b { border-radius: 45% 55% 40% 60% / 60% 45% 55% 40%; }
+.blob-c { border-radius: 50% 50% 48% 52% / 46% 54% 46% 54%; }
+.blob-d { border-radius: 62% 38% 46% 54% / 40% 52% 48% 60%; }
+
+/* 書いた人ごとの紙の色（ペンの色が人によって違う寄せ書きらしさ。4色に限定） */
+.ink-rose  { color: #e0607e; background: #fff0f4; }
+.ink-sky   { color: #5b9bd5; background: #eef6fd; }
+.ink-mint  { color: #4fae8f; background: #ecf8f3; }
+.ink-honey { color: #d49a2a; background: #fff7e6; }
+.blob p { color: #3b3340; }
+
+.tilt-l { transform: rotate(-3deg); }
+.tilt-r { transform: rotate(2.5deg); }
+.drop   { margin-top: 3rem; }
+
+/* ---------- S02 / S03: 封筒 ---------- */
+.envelope {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: #ffffff;
+  border: 2px solid #3b3340;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 4px 5px 0 rgba(59, 51, 64, 0.08);
+}
+/* ふた（三角の折り目）は SVG で描く */
+.envelope .flap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.envelope .seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  color: #fff;
+  background: #e0607e;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+.envelope .from {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.6rem;
+}
+
+/* S03: 開いた手紙。封筒の上に重ねて真ん中に出す */
+.letter {
+  background: #ffffff;
+  border: 2px solid #3b3340;
+  border-radius: 10px;
+  background-image: repeating-linear-gradient(
+    transparent 0, transparent 2.2rem, rgba(224, 96, 126, 0.18) 2.2rem, rgba(224, 96, 126, 0.18) calc(2.2rem + 1px)
+  );
+  box-shadow: 8px 10px 0 rgba(59, 51, 64, 0.12);
+}

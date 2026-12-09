@@ -1,0 +1,65 @@
+/* ============================================
+   モックのレビュー用（アプリには移植しない）
+   画面ID・版ラベル・目次・概要ページと、印刷の設定だけを書く。
+   ============================================ */
+
+.mock-screen {
+  border: 2px dashed #c9b8c4;
+  border-radius: 12px;
+  margin: 2.5rem auto;
+  max-width: 1280px;
+  overflow: hidden;
+}
+
+.mock-label {
+  font-size: 0.8rem;
+  color: #7a6b76;
+  background: #f3ecf1;
+  padding: 0.4rem 1rem;
+  border-bottom: 1px dashed #c9b8c4;
+}
+
+.mock-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  line-height: 1;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid #d49a2a;
+  color: #a1731b;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+
+  body { background: #fff !important; }
+
+  .mock-toc { display: none !important; }
+
+  .mock-screen {
+    break-before: page;
+    margin: 0;
+    max-width: none;
+    width: 1280px;
+    zoom: 0.62;
+    border: 2px solid #3b3340;
+  }
+  .mock-screen:first-of-type { break-before: auto; }
+
+  .mock-label {
+    font-size: 1.1rem;
+    color: #000;
+    background: none;
+    border-bottom: 2px solid #3b3340;
+  }
+
+  .mock-summary {
+    break-before: page;
+    zoom: 0.8;
+  }
+
+  /* 背景色は印刷されないことが多いので、紙の形は枠線で見えるようにしておく */
+  .blob, .envelope, .letter { box-shadow: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

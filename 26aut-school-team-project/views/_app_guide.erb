@@ -1,0 +1,14 @@
+<%# アプリへの案内（寄せ書き・トップページの下に出す）。URL は app.rb の APP_URL（デモ） %>
+<footer class="border-t-2 border-dashed border-base-300 bg-base-100">
+  <div class="max-w-6xl mx-auto px-6 py-6 flex flex-wrap items-center justify-end gap-6">
+    <div class="text-right">
+      <p class="font-bold text-lg">次はあなたが贈る番です！</p>
+      <p class="text-sm text-base-content/70">iPhone アプリで寄せ書きを作れます。思い出をいつでも見返しましょう！</p>
+    </div>
+    <a href="<%= h(APP_URL) %>" class="flex items-center gap-2 text-primary font-medium">アプリはこちらから <i class="ph ph-arrow-right"></i></a>
+    <%# QR コードの画像は本番の URL が決まったら差し替える（今は枠だけ） %>
+    <div class="w-24 h-24 border-2 border-base-content rounded-lg grid place-items-center text-base-content/60" title="デモ用の QR コード枠">
+      <i class="ph ph-qr-code text-5xl"></i>
+    </div>
+  </div>
+</footer>
