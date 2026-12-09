@@ -10,8 +10,8 @@ enum SupabaseConfig {
     /// anon（公開）キー。ログインなしで読み書きするための鍵
     static let anonKey = "sb_publishable_OLA7X6YGzlIEb4F-tNxRhg_wLA5u8cy"
 
-    /// 寄せ書きの Web ページの場所（NFC カードに書く URL の前半）。今はデモ用の仮の URL
-    static let webBaseURLString = "https://example.com/yosegaki"
+    /// 寄せ書きの Web ページの場所（NFC カードに書く URL の前半）。Render にデプロイした Web
+    static let webBaseURLString = "https://wedteamproject.onrender.com"
     /// 寄せ書きのページに出すアプリの URL（デモ用）
     static let appDemoURLString = "https://example.com/yosegaki-app"
 

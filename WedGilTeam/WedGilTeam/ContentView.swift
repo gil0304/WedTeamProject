@@ -12,6 +12,9 @@ struct ContentView: View {
             NavigationStack {
                 HomeView(app: app)
             }
+            // homeResetCount が変わると、この積み重ねを作り直してホームに戻る
+            .id(app.homeResetCount)
+            .environment(app)
         }
     }
 }

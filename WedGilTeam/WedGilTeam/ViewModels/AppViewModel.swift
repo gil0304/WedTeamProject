@@ -11,7 +11,15 @@ final class AppViewModel {
     var myGroups: [AppGroup] = []
     var errorMessage: String?
 
+    /// ホームに戻る合図。値が変わると、画面の積み重ね（ナビゲーション）をホームまで戻す
+    var homeResetCount = 0
+
     private let service = GroupService()
+
+    /// ホームに戻る（NFC の書き込みが終わったあとなどに使う）
+    func goHome() {
+        homeResetCount += 1
+    }
 
     /// 名前を登録する（ログインの代わり）
     func register(name: String) {
