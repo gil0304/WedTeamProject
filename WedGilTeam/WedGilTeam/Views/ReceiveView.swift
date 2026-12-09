@@ -18,7 +18,7 @@ struct ReceiveView: View {
             Button {
                 nfc.readCard()
             } label: {
-                Text("NFC をよみとる")
+                Text("カード をよみとる")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)

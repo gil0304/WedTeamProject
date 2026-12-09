@@ -40,7 +40,7 @@ struct DecorateView: View {
                 Button {
                     Task { await vm.makeCard() }
                 } label: {
-                    Text(vm.isSaving ? "つくっています…" : "これでOK！NFC に書き込む")
+                    Text(vm.isSaving ? "つくっています…" : "これでOK！")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -49,6 +49,7 @@ struct DecorateView: View {
             }
             .padding()
         }
+        .paperBackground()
         .navigationTitle("寄せ書きをデコる")
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(item: $vm.savedCard) { card in

@@ -35,10 +35,11 @@ struct HomeView: View {
                 NavigationLink {
                     ReceiveView()
                 } label: {
-                    Label("寄せ書きをもらう（NFC をよむ）", systemImage: "wave.3.right")
+                    Label("寄せ書きをもらう（カード をよむ）", systemImage: "wave.3.right")
                 }
             }
         }
+        .paperBackground()
         .navigationTitle("ホーム")
         .navigationDestination(for: AppGroup.self) { group in
             GroupView(groupID: group.id)

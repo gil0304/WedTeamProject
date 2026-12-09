@@ -1,17 +1,5 @@
 import SwiftUI
 
-extension CardColor {
-    /// 画面に出す色
-    var swiftUIColor: Color {
-        switch self {
-        case .pink: return .pink
-        case .yellow: return .orange
-        case .blue: return .blue
-        case .green: return .green
-        }
-    }
-}
-
 /// 寄せ書きの見本（かたちと色と題名）
 struct CardPreviewView: View {
     let title: String

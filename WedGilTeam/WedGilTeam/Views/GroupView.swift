@@ -53,7 +53,7 @@ struct GroupView: View {
                             NavigationLink {
                                 NFCWriteView(card: card)
                             } label: {
-                                Label("NFC カードに書き込む", systemImage: "wave.3.right")
+                                Label("カードに刻む", systemImage: "wave.3.right")
                             }
                         }
                     }
@@ -64,6 +64,7 @@ struct GroupView: View {
                 Section { Text(error).foregroundStyle(.red) }
             }
         }
+        .paperBackground()
         .navigationTitle(vm.group?.name ?? "グループ")
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await vm.load() }

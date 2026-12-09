@@ -23,7 +23,7 @@ struct NFCWriteView: View {
             .controlSize(.large)
             .padding(.horizontal)
 
-            Text(nfc.statusText.isEmpty ? "NFC カードを用意して、書き込むボタンを押してね" : nfc.statusText)
+            Text(nfc.statusText.isEmpty ? "カードを用意して、ボタンを押してね" : nfc.statusText)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
 
@@ -44,7 +44,7 @@ struct NFCWriteView: View {
                 Button {
                     nfc.writeCard(cardID: card.id)
                 } label: {
-                    Text("カードに書き込む")
+                    Text("カードに刻む")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -56,7 +56,8 @@ struct NFCWriteView: View {
             Spacer()
         }
         .padding(.top)
-        .navigationTitle("NFC に書く")
+        .paperBackground()
+        .navigationTitle("カード に刻む")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showWebPreview) {
             // 寄せ書きの URL を、アプリの中で開く（Render が起きるまで少し待つことがある）

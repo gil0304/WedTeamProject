@@ -8,6 +8,7 @@ struct ContentView: View {
     var body: some View {
         if app.userName == nil {
             RegisterView(app: app)
+                .tint(AppTheme.rose)
         } else {
             NavigationStack {
                 HomeView(app: app)
@@ -15,6 +16,7 @@ struct ContentView: View {
             // homeResetCount が変わると、この積み重ねを作り直してホームに戻る
             .id(app.homeResetCount)
             .environment(app)
+            .tint(AppTheme.rose)
         }
     }
 }
