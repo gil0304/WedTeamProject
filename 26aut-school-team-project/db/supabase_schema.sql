@@ -27,7 +27,7 @@ create table if not exists messages (
   unique (group_id, author_name)
 );
 
--- 寄せ書き（「集まった！」を押すと作られる。グループにつき1つ）
+-- 寄せ書き（グループにつき1つ）
 -- id は NFC タグに書く URL の一部になるので、書き直しても変えない。
 create table if not exists cards (
   id uuid primary key default gen_random_uuid(),
@@ -35,8 +35,13 @@ create table if not exists cards (
   title text not null,
   shape text not null default 'letter' check (shape in ('letter', 'card')),
   color text not null default 'pink',
+  -- iPhoneで決めたメッセージごとの位置・幅・高さ・傾き・文字色・付箋色・付箋形状
+  layout jsonb not null default '[]'::jsonb,
   created_at timestamptz not null default now()
 );
+
+-- すでにcards表がある環境にも配置データを追加する。
+alter table cards add column if not exists layout jsonb not null default '[]'::jsonb;
 
 -- デモ用の公開設定（ログインなし）
 alter table groups enable row level security;

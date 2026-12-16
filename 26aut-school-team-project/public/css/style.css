@@ -102,3 +102,128 @@ body {
   );
   box-shadow: 8px 10px 0 rgba(59, 51, 64, 0.12);
 }
+
+/* ---------- iPhoneアプリで編集した寄せ書きの配置 ---------- */
+.yosegaki-canvas {
+  position: relative;
+  width: 100%;
+  height: max(540px, calc(var(--row-count, 1) * 200px + 80px));
+  overflow: hidden;
+  border: 2px solid var(--accent, #e0607e);
+  border-radius: 24px;
+  box-shadow: 0 18px 45px rgba(72, 42, 58, 0.12);
+}
+
+.yosegaki-canvas.letter {
+  background: #ffffff;
+}
+
+.yosegaki-canvas.card {
+  background-color: var(--canvas-color, #fbe4ea);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.placed-message {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--message-width);
+  height: var(--message-height, 18%);
+  box-sizing: border-box;
+  transform: translate(-50%, -50%) rotate(var(--rotation));
+  color: var(--ink, #3b3340);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.message-text {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: var(--message-font-size, 1rem);
+  line-height: 1.55;
+}
+
+.yosegaki-canvas.dense .message-text {
+  font-size: var(--dense-font-size, 0.82rem);
+}
+
+.message-author {
+  margin-top: 0.4rem;
+  font-size: var(--author-font-size, 0.68rem);
+  text-align: right;
+  opacity: 0.72;
+}
+
+/* 手紙の文字には背景を付けない。色紙と音声だけ、付箋のような紙を付ける。 */
+.placed-message.sticky {
+  padding: clamp(0.55rem, 2.4vw, 1rem);
+  border-radius: 5px;
+  background: var(--sticky, #fff08c);
+  box-shadow: 0 5px 12px rgba(44, 30, 37, 0.16);
+}
+
+/* 色紙の付箋は、アプリで選んだ四角・ハート・星・丸をそのまま再現する。 */
+.placed-message.note-square {
+  border-radius: 6px;
+}
+
+.placed-message.note-heart,
+.placed-message.note-star,
+.placed-message.note-circle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.1rem, 5vw, 2.2rem);
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 5px 6px rgba(44, 30, 37, 0.16));
+}
+
+.placed-message.note-heart {
+  clip-path: polygon(50% 100%, 8% 60%, 2% 42%, 4% 23%, 16% 8%, 34% 4%, 50% 20%, 66% 4%, 84% 8%, 96% 23%, 98% 42%, 92% 60%);
+}
+
+.placed-message.note-star {
+  clip-path: polygon(50% 0%, 61% 34%, 98% 35%, 68% 56%, 79% 92%, 50% 70%, 21% 92%, 32% 56%, 2% 35%, 39% 34%);
+}
+
+.placed-message.note-circle {
+  border-radius: 50%;
+}
+
+.placed-message.voice {
+  width: max(var(--message-width), 12rem);
+  max-width: calc(100% - 1rem);
+}
+
+.voice-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+  font-weight: 700;
+}
+
+.placed-message audio {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+}
+
+.empty-yosegaki {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.5rem;
+  color: rgba(59, 51, 64, 0.58);
+  text-align: center;
+}
+
+.empty-yosegaki i {
+  font-size: 3rem;
+}
