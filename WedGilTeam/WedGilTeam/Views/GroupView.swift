@@ -1,9 +1,11 @@
 import AVFoundation
 import SwiftUI
+import UIKit
 
-/// グループの画面：コード、メンバー、メッセージ。作った人は「集まった！」を押せる
+/// グループの画面：コード、メンバー、メッセージ。作った人は寄せ書きを作れる
 struct GroupView: View {
     @State private var vm: GroupViewModel
+    @State private var copiedCode: String?
 
     init(groupID: UUID) {
         _vm = State(initialValue: GroupViewModel(groupID: groupID))
@@ -12,10 +14,25 @@ struct GroupView: View {
     var body: some View {
         List {
             if let group = vm.group {
-                Section("コード（ほかの人がこれで参加できる）") {
-                    Text(group.code)
-                        .font(.title2.monospaced().bold())
-                        .textSelection(.enabled)
+                Section("コード") {
+                    HStack {
+                        Text(group.code)
+                            .font(.title2.monospaced().bold())
+                            .textSelection(.enabled)
+
+                        Spacer()
+
+                        Button {
+                            UIPasteboard.general.string = group.code
+                            copiedCode = group.code
+                        } label: {
+                            Label(
+                                copiedCode == group.code ? "コピー済み" : "コピー",
+                                systemImage: copiedCode == group.code ? "checkmark" : "doc.on.doc"
+                            )
+                        }
+                        .buttonStyle(.bordered)
+                    }
                 }
 
                 Section("メンバー") {
@@ -45,9 +62,9 @@ struct GroupView: View {
                 if vm.isCreator {
                     Section("作った人だけ") {
                         NavigationLink {
-                            DecorateView(group: group, current: vm.card)
+                            DecorateView(group: group, current: vm.card, messages: vm.messages)
                         } label: {
-                            Label("集まった！寄せ書きをつくる", systemImage: "star.fill")
+                            Label("寄せ書きを作る", systemImage: "star.fill")
                         }
                         if let card = vm.card {
                             NavigationLink {

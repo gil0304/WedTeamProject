@@ -34,7 +34,7 @@ class Message < ActiveRecord::Base
 end
 
 # ============================================
-# 寄せ書き（集まった！で作られる。id が NFC タグの URL に入る）
+# 寄せ書き（id が NFC タグの URL に入る。layout はiPhoneで決めた配置）
 # ============================================
 class Card < ActiveRecord::Base
   belongs_to :group

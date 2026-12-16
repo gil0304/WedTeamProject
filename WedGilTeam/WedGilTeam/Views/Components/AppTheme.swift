@@ -28,6 +28,30 @@ extension CardColor {
     }
 }
 
+extension MessageTextColor {
+    var swiftUIColor: Color {
+        switch self {
+        case .ink: return AppTheme.ink
+        case .pink: return AppTheme.rose
+        case .blue: return AppTheme.sky
+        case .green: return AppTheme.mint
+        case .orange: return Color(red: 0xE2 / 255, green: 0x7A / 255, blue: 0x3F / 255)
+        }
+    }
+}
+
+extension StickyNoteColor {
+    var swiftUIColor: Color {
+        switch self {
+        case .yellow: return Color(red: 1.0, green: 0.94, blue: 0.55)
+        case .pink: return Color(red: 1.0, green: 0.78, blue: 0.84)
+        case .blue: return Color(red: 0.76, green: 0.90, blue: 1.0)
+        case .green: return Color(red: 0.76, green: 0.94, blue: 0.82)
+        case .white: return .white
+        }
+    }
+}
+
 extension View {
     /// 寄せ書きの画面の背景を、Web と同じ紙の色にする
     func paperBackground() -> some View {

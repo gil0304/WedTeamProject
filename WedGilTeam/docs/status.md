@@ -2,16 +2,17 @@
 
 <!-- 新しいセッションは最初にこのファイルだけを読む。区切りごとに上書きし、40行までに保つ。 -->
 
-- 段階：実装完了（ビルドは成功。Supabase・NFC・録音の動作は未確認）
+- 段階：制作中（メッセージ配置は実装済み。DB更新・公開反映・実機確認待ち）
   <!-- モック作成前 → モック確認中 → 制作中 → 実装完了 -->
-- 直近の作業：[本実装 v1（#2）](log/20261202-1900-impl-v1.md) — Supabase につなぐ本番のコードを作った（ホーム、グループ、メッセージ（文字・音声）、寄せ書きのデコ、NFC の書き込みと読み取り）。`project.pbxproj` は触っていない
+- 直近の作業：[メッセージ配置エディタとWeb表示（#3）](log/20261213-2307-message-layout-editor.md) — Canva風の直接操作、手書き文字、4形状の付箋、NFC先Web、音声再生UIを追加
 - 次にやること（次の授業で最初にすること）：
-  - Supabase のプロジェクトを作って、`docs/references/supabase-schema.sql` を実行する
-  - `Config/SupabaseConfig.swift` の URL と anon キーを入れる（メンターと一緒に）
-  - Xcode で Info の項目（マイク・NFC の説明）と NFC の機能を追加する
-  - ▶︎（⌘R）で動かして、名前→グループ→メッセージ→寄せ書き→NFC の順に試す
+  - Supabase SQL Editorで`docs/references/20261213-card-layout-migration.sql`を一度実行する
+  - 正式Webの`26aut-school-team-project/`をRenderへ再デプロイする
+  - Xcodeの右上の▶︎（⌘R）で、移動・拡大縮小・回転・手書き文字・4形状の付箋保存を試す
+  - 文字と音声を1件ずつ送り、WebプレビューとNFC先で確認する
 - 確認待ち：
-  - 寄せ書きのページの URL（今はデモ。Web を公開したら入れ替える）
+  - Web実装は`26aut-school-team-project/`に反映済み。公開Renderは再デプロイ待ち
+  - このMacはXcode本体を参照しておらず、今回はSwift構文確認まで
   - 別の端末で参加したグループが見えない件（ログインはメンターと相談）
 
 ## ドキュメント

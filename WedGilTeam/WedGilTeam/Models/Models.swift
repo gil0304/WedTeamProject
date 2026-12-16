@@ -37,6 +37,96 @@ enum CardColor: String, CaseIterable, Identifiable, Codable {
     }
 }
 
+/// 寄せ書きに置く文字の色
+enum MessageTextColor: String, CaseIterable, Identifiable, Codable {
+    case ink
+    case pink
+    case blue
+    case green
+    case orange
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .ink: return "くろ"
+        case .pink: return "ピンク"
+        case .blue: return "あお"
+        case .green: return "みどり"
+        case .orange: return "オレンジ"
+        }
+    }
+}
+
+/// 色紙に置く付箋の色
+enum StickyNoteColor: String, CaseIterable, Identifiable, Codable {
+    case yellow
+    case pink
+    case blue
+    case green
+    case white
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .yellow: return "きいろ"
+        case .pink: return "ピンク"
+        case .blue: return "あお"
+        case .green: return "みどり"
+        case .white: return "しろ"
+        }
+    }
+}
+
+/// 色紙に置く付箋のかたち
+enum StickyNoteShape: String, CaseIterable, Identifiable, Codable {
+    case square
+    case heart
+    case star
+    case circle
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .square: return "四角"
+        case .heart: return "ハート"
+        case .star: return "星"
+        case .circle: return "丸"
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .square: return "square.fill"
+        case .heart: return "heart.fill"
+        case .star: return "star.fill"
+        case .circle: return "circle.fill"
+        }
+    }
+}
+
+/// 1つのメッセージを寄せ書きのどこに、どんな見た目で置くか
+/// x・y・width・height はキャンバスに対する 0〜1 の割合で保存し、Webでも同じ配置にする。
+struct MessageLayout: Codable, Identifiable, Hashable {
+    let messageId: UUID
+    var x: Double
+    var y: Double
+    var width: Double
+    /// 古い保存データには無いため optional。画面では layoutHeight で初期値を補う。
+    var height: Double?
+    var rotation: Double
+    var textColor: MessageTextColor
+    var stickyColor: StickyNoteColor
+    /// 古い保存データには無いため optional。画面では noteShape で四角を初期値にする。
+    var stickyShape: StickyNoteShape?
+
+    var id: UUID { messageId }
+    var noteShape: StickyNoteShape { stickyShape ?? .square }
+    var layoutHeight: Double { height ?? 0.18 }
+}
+
 /// グループ（1つの寄せ書きを一緒に作る仲間）。「Group」は SwiftUI の名前と重なるので AppGroup にしている
 struct AppGroup: Codable, Identifiable, Hashable {
     let id: UUID
@@ -62,16 +152,19 @@ struct GroupMessage: Codable, Identifiable, Hashable {
     var isVoice: Bool { kind == "voice" }
 }
 
-/// 寄せ書き（「集まった！」で作られる。グループにつき1つ）
+/// 寄せ書き（グループにつき1つ）
 struct YosegakiCard: Codable, Identifiable, Hashable {
     let id: UUID
     let groupId: UUID
     let title: String
     let shape: String
     let color: String
+    /// 古いカードにはまだ layout がないため optional にして読み込めるようにする
+    let layout: [MessageLayout]?
 
     var cardShape: CardShape { CardShape(rawValue: shape) ?? .letter }
     var cardColor: CardColor { CardColor(rawValue: color) ?? .pink }
+    var messageLayouts: [MessageLayout] { layout ?? [] }
 }
 
 // MARK: - 保存するときの形
@@ -95,4 +188,5 @@ struct NewCard: Encodable {
     let title: String
     let shape: String
     let color: String
+    let layout: [MessageLayout]
 }

@@ -2,7 +2,7 @@
 # ローカルで確かめるときだけ、rake db:schema:load でこの定義から作る。
 # （db:migrate は使わない。ここに書いた表だけを作り直す）
 
-ActiveRecord::Schema.define(version: 1) do
+ActiveRecord::Schema.define(version: 2) do
   # グループ（コードで参加する単位）
   create_table "groups", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string   "name",       null: false
@@ -30,6 +30,7 @@ ActiveRecord::Schema.define(version: 1) do
     t.string   "title",      null: false
     t.string   "shape",      null: false, default: "letter"
     t.string   "color",      null: false, default: "pink"
+    t.jsonb    "layout",     null: false, default: []
     t.datetime "created_at", null: false, default: -> { "now()" }
     t.index ["group_id"], name: "index_cards_on_group_id", unique: true
   end

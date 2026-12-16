@@ -78,9 +78,21 @@ struct GroupService {
     }
 
     /// 寄せ書きをつくる（作り直しても id は変わらない。NFC に書いた URL が生きたままになる）
-    func saveCard(groupID: UUID, title: String, shape: CardShape, color: CardColor) async throws -> YosegakiCard {
+    func saveCard(
+        groupID: UUID,
+        title: String,
+        shape: CardShape,
+        color: CardColor,
+        layout: [MessageLayout]
+    ) async throws -> YosegakiCard {
         let body = try SupabaseClient.encoder.encode(
-            NewCard(groupId: groupID, title: title, shape: shape.rawValue, color: color.rawValue)
+            NewCard(
+                groupId: groupID,
+                title: title,
+                shape: shape.rawValue,
+                color: color.rawValue,
+                layout: layout
+            )
         )
         let data = try await client.send(
             "POST",

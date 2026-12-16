@@ -1,0 +1,54 @@
+<div class="paper-bg rounded-box -mx-4 -my-8 min-h-screen">
+  <header class="max-w-4xl mx-auto px-6 pt-10 pb-6 text-center">
+    <p class="text-sm font-medium text-primary tracking-widest">みんなからの寄せ書き</p>
+    <h1 class="text-3xl md:text-5xl font-black tracking-tight mt-2"><%= h(@card.title) %></h1>
+    <div class="mt-4 flex flex-wrap justify-center gap-2">
+      <span class="badge badge-ghost gap-1">
+        <i class="ph ph-chat-circle-text"></i> <%= @messages.size %>人のメッセージ
+      </span>
+      <span class="badge badge-outline gap-1">
+        <i class="ph <%= @card_shape == 'card' ? 'ph-note' : 'ph-envelope-simple' %>"></i>
+        <%= @card_shape == 'card' ? '色紙' : '手紙' %>
+      </span>
+    </div>
+  </header>
+
+  <div class="max-w-4xl mx-auto px-4 md:px-6 pb-12">
+    <section
+      class="yosegaki-canvas <%= @card_shape %> <%= 'dense' if @messages.size > 6 %>"
+      style="--accent: <%= @accent_color %>; --canvas-color: <%= @canvas_color %>; --row-count: <%= @canvas_rows %>;"
+      aria-label="<%= h(@card.title) %>の寄せ書き"
+    >
+      <% if @messages.empty? %>
+        <div class="empty-yosegaki">
+          <i class="ph ph-chat-circle-dots"></i>
+          <p>メッセージはまだありません</p>
+        </div>
+      <% end %>
+
+      <% @message_layouts.each do |message, layout| %>
+        <% has_background = @card_shape == 'card' || message.kind == 'voice' %>
+        <% note_shape_class = @card_shape == 'card' ? "note-#{layout[:sticky_shape]}" : '' %>
+        <article
+          class="placed-message <%= 'sticky' if has_background %> <%= note_shape_class %> <%= 'voice' if message.kind == 'voice' %>"
+          style="--x: <%= layout[:x_percent] %>%; --y: <%= layout[:y_percent] %>%; --message-width: <%= layout[:width_percent] %>%; --message-height: <%= layout[:height_percent] %>%; --message-font-size: <%= layout[:font_size_rem] %>rem; --dense-font-size: <%= layout[:dense_font_size_rem] %>rem; --author-font-size: <%= layout[:author_font_size_rem] %>rem; --rotation: <%= layout[:rotation] %>deg; --ink: <%= layout[:ink] %>; --sticky: <%= @card_shape == 'card' ? layout[:sticky] : '#ffffff' %>;"
+        >
+          <% if message.kind == 'voice' %>
+            <p class="voice-title"><i class="ph-fill ph-play-circle"></i> 音声メッセージ</p>
+            <% if message.audio_url.present? %>
+              <audio controls preload="metadata" src="<%= h(message.audio_url) %>"></audio>
+            <% else %>
+              <p class="text-sm">音声を再生できません</p>
+            <% end %>
+          <% else %>
+            <p class="message-text <%= 'hand' if @card_shape == 'letter' %>"><%= h(message.body) %></p>
+          <% end %>
+
+          <p class="message-author <%= 'hand' if @card_shape == 'letter' %>">— <%= h(message.author_name) %></p>
+        </article>
+      <% end %>
+    </section>
+  </div>
+
+  <%= erb :_app_guide, layout: false %>
+</div>
